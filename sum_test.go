@@ -38,7 +38,7 @@ var sumTestDataFloat32 = []sumTest[float32]{
 
 func TestSum(t *testing.T) {
 	for _, test := range sumTestDataInt {
-		actual := Sum(test.input)
+		actual := ToEnumerable(test.input).Sum()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -47,7 +47,7 @@ func TestSum(t *testing.T) {
 	}
 
 	for _, test := range sumTestDataUInt {
-		actual := Sum(test.input)
+		actual := ToEnumerable(test.input).Sum()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -56,7 +56,7 @@ func TestSum(t *testing.T) {
 	}
 
 	for _, test := range sumTestDataFloat32 {
-		actual := Sum(test.input)
+		actual := ToEnumerable(test.input).Sum()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

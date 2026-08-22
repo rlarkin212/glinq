@@ -1,6 +1,6 @@
 package glinq
 
-// Flatten returns slice from slice of slice
+// Flatten converts a nested slice into a single flat slice.
 func Flatten[T any](s [][]T) []T {
 	res := []T{}
 

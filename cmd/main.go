@@ -31,6 +31,8 @@ func main() {
 		},
 	}
 
+	userEnumerable := glinq.ToEnumerable(users)
+
 	users1 := []user{
 		{
 			name: "a",
@@ -42,43 +44,51 @@ func main() {
 		},
 	}
 
-	userNames := glinq.Select(users, func(x user) string {
+	userNames := userEnumerable.Select(func(x user) string {
 		return x.name
 	})
-	fmt.Println(userNames)
+	fmt.Println(userNames.ToSlice())
 	//output: [a b c d]
 
-	userAges := glinq.Select(users, func(x user) int {
+	userAges := userEnumerable.Select(func(x user) int {
 		return x.age
 	})
-	fmt.Println(userAges)
+	fmt.Println(userAges.ToSlice())
 	//output: [20 12 5 90]
 
-	maxAge := glinq.Max(userAges)
+	maxAge := userAges.Max()
 	fmt.Println(maxAge)
 	//output: 90
 
-	minAge := glinq.Min(userAges)
+	minAge := userAges.Min()
 	fmt.Println(minAge)
 	//output: 5
 
-	ageAverage := glinq.Average(userAges)
+	ageAverage := userAges.Average()
 	fmt.Println(ageAverage)
-	//output: 31.75
+	//output: 31
 
-	orderByAgeAscending := glinq.OrderBy(users, func(x user) int {
+	orderByAgeAscending := userEnumerable.OrderBy(func(x user) int {
 		return x.age
 	})
-	fmt.Println(orderByAgeAscending)
+	fmt.Println(orderByAgeAscending.ToSlice())
 	//output: [{c 5} {b 12} {a 20} {d 90}]
 
-	orderByAgeDescending := glinq.OrderByDescending(users, func(x user) int {
+	orderByAgeDescending := userEnumerable.OrderByDescending(func(x user) int {
 		return x.age
 	})
-	fmt.Println(orderByAgeDescending)
+	fmt.Println(orderByAgeDescending.ToSlice())
 	//output: [{d 90} {a 20} {b 12} {c 5}]
 
-	intersect := glinq.Intersct(users, users1)
-	fmt.Println(intersect)
+	intersect := userEnumerable.Intersect(users1)
+	fmt.Println(intersect.ToSlice())
 	//output: [{a 20} {b 12}]
+
+	orderedByAgeSelectNames := userEnumerable.OrderBy(func(x user) int {
+		return x.age
+	}).Select(func(u user) string {
+		return u.name
+	})
+	fmt.Println(orderedByAgeSelectNames)
+	//output: [c b a d]
 }

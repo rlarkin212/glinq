@@ -1,9 +1,9 @@
 package glinq
 
-// Exists return true if item exists in slice
-func Exists[T comparable](s []T, item T) bool {
-	for _, x := range s {
-		if x == item {
+// Exists reports whether item exists in the collection.
+func (e *Enumberable[T]) Exists(item T) bool {
+	for i := 0; i < len(e.items); i++ {
+		if e.items[i] == item {
 			return true
 		}
 	}

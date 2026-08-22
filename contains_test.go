@@ -38,7 +38,7 @@ var containsTestDataString = []containsTest[string]{
 
 func TestContains(t *testing.T) {
 	for _, test := range containsTestDataInt {
-		actual := Contains(test.term, test.input)
+		actual := ToEnumerable(test.input).Contains(test.term)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -47,7 +47,7 @@ func TestContains(t *testing.T) {
 	}
 
 	for _, test := range containsTestDataString {
-		actual := Contains(test.term, test.input)
+		actual := ToEnumerable(test.input).Contains(test.term)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

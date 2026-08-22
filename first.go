@@ -2,33 +2,34 @@ package glinq
 
 import "errors"
 
-// First returns first item in slice or error if slice contains no items
-func First[T any](s []T) (T, error) {
-	var res T
+// First returns the first item in the collection.
+// It returns an error when the collection is empty.
+func (e *Enumberable[T]) First() (T, error) {
+	var result T
 
-	if len(s) == 0 {
-		return res, errors.New("slice has 0 items")
+	if len(e.items) == 0 {
+		return result, errors.New("collection has 0 items")
 	}
 
-	res = s[0]
-
-	return res, nil
+	result = e.items[0]
+	return result, nil
 }
 
-// FirstWhere returns first item in slice in slice that satisfies func or error if slice contains no items
-func FirstWhere[T any](s []T, f func(x T) bool) (T, error) {
-	var res T
+// FirstWhere returns the first item that satisfies f.
+// It returns an error when the collection is empty.
+func (e *Enumberable[T]) FirstWhere(f func(x T) bool) (T, error) {
+	var result T
 
-	if len(s) == 0 {
-		return res, errors.New("slice has 0 items")
+	if len(e.items) == 0 {
+		return result, errors.New("collection has 0 items")
 	}
 
-	for _, x := range s {
-		if f(x) {
-			res = x
+	for i := 0; i < len(e.items); i++ {
+		if f(e.items[i]) {
+			result = e.items[i]
 			break
 		}
 	}
 
-	return res, nil
+	return result, nil
 }

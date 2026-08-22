@@ -1,9 +1,9 @@
 package glinq
 
-// All return true if all items in slice satisfy func
-func All[T any](s []T, f func(x T) bool) bool {
-	for _, x := range s {
-		if !f(x) {
+// All reports whether every item in the collection satisfies f.
+func (e *Enumberable[T]) All(f func(x T) bool) bool {
+	for i := 0; i < len(e.items); i++ {
+		if !f(e.items[i]) {
 			return false
 		}
 	}

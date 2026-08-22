@@ -116,7 +116,7 @@ var orderByTestDataString = []orderByTest[string, string]{
 
 func TestOrderBy(t *testing.T) {
 	for _, test := range orderByTestDataUserInt {
-		actual := OrderBy(test.input, test.fun)
+		actual := ToEnumerable(test.input).OrderBy(test.fun).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -125,7 +125,7 @@ func TestOrderBy(t *testing.T) {
 	}
 
 	for _, test := range orderByTestDataUserString {
-		actual := OrderBy(test.input, test.fun)
+		actual := ToEnumerable(test.input).OrderBy(test.fun).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -134,7 +134,7 @@ func TestOrderBy(t *testing.T) {
 	}
 
 	for _, test := range orderByTestDataString {
-		actual := OrderBy(test.input, test.fun)
+		actual := ToEnumerable(test.input).OrderBy(test.fun).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

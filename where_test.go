@@ -72,7 +72,7 @@ var whereTestDataString = []whereTest[string]{
 
 func TestWhere(t *testing.T) {
 	for _, test := range whereTestDataInt {
-		actual := Where(test.input, test.fun)
+		actual := ToEnumerable(test.input).Where(test.fun).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -81,7 +81,7 @@ func TestWhere(t *testing.T) {
 	}
 
 	for _, test := range whereTestDataString {
-		actual := Where(test.input, test.fun)
+		actual := ToEnumerable(test.input).Where(test.fun).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

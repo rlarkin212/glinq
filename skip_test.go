@@ -114,7 +114,7 @@ var skipTestDataUser = []skipTest[te.User]{
 
 func TestSkip(t *testing.T) {
 	for _, test := range skipTestDataInt {
-		actual, err := Skip(test.input, test.n)
+		actual, err := ToEnumerable(test.input).Skip(test.n)
 
 		if test.expectErr {
 			if err == nil {
@@ -122,7 +122,7 @@ func TestSkip(t *testing.T) {
 				t.Fail()
 			}
 		} else {
-			if ok := internal.SliceCompare(test.expected, actual); !ok {
+			if ok := internal.SliceCompare(test.expected, actual.ToSlice()); !ok {
 				t.Errorf("expected %v; actual %v", test.expected, actual)
 				t.Fail()
 			}
@@ -131,7 +131,7 @@ func TestSkip(t *testing.T) {
 	}
 
 	for _, test := range skipTestDataUser {
-		actual, err := Skip(test.input, test.n)
+		actual, err := ToEnumerable(test.input).Skip(test.n)
 
 		if test.expectErr {
 			if err == nil {
@@ -139,7 +139,7 @@ func TestSkip(t *testing.T) {
 				t.Fail()
 			}
 		} else {
-			if ok := internal.SliceCompare(test.expected, actual); !ok {
+			if ok := internal.SliceCompare(test.expected, actual.ToSlice()); !ok {
 				t.Errorf("expected %v; actual %v", test.expected, actual)
 				t.Fail()
 			}

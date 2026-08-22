@@ -194,7 +194,7 @@ var firstWhereTestDataUser = []firstWhereTest[te.User]{
 
 func TestFirst(t *testing.T) {
 	for _, test := range firstTestDataInt {
-		actual, err := First(test.input)
+		actual, err := ToEnumerable(test.input).First()
 
 		if test.expectErr {
 			if err == nil {
@@ -210,7 +210,7 @@ func TestFirst(t *testing.T) {
 	}
 
 	for _, test := range firstTestDataUser {
-		actual, err := First(test.input)
+		actual, err := ToEnumerable(test.input).First()
 
 		if test.expectErr {
 			if err == nil {
@@ -228,7 +228,7 @@ func TestFirst(t *testing.T) {
 
 func TestFirstWhere(t *testing.T) {
 	for _, test := range firstWhereTestDataInt {
-		actual, err := FirstWhere(test.input, test.fun)
+		actual, err := ToEnumerable(test.input).FirstWhere(test.fun)
 
 		if test.expectErr {
 			if err == nil {
@@ -244,7 +244,7 @@ func TestFirstWhere(t *testing.T) {
 	}
 
 	for _, test := range firstWhereTestDataUser {
-		actual, err := FirstWhere(test.input, test.fun)
+		actual, err := ToEnumerable(test.input).FirstWhere(test.fun)
 
 		if test.expectErr {
 			if err == nil {

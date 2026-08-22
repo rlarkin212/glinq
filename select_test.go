@@ -3,6 +3,7 @@ package glinq
 import (
 	"testing"
 
+	"github.com/rlarkin212/glinq/internal"
 	te "github.com/rlarkin212/glinq/test"
 )
 
@@ -67,9 +68,9 @@ var selectTestDataUser = []selectTest[te.User, any]{
 
 func TestSelect(t *testing.T) {
 	for _, test := range selectTestDataUser {
-		actual := Select(test.input, test.fun)
+		actual := ToEnumerable(test.input).Select(test.fun).ToSlice()
 
-		if len(actual) != len(test.expected) && actual[0] != test.expected[0] {
+		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
 			t.Fail()
 		}

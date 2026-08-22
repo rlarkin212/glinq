@@ -40,7 +40,7 @@ var reduceTestDataInt = []reduceTest[int]{
 
 func TestReduce(t *testing.T) {
 	for _, test := range reduceTestDataInt {
-		actual := Reduce(test.input, test.fun, test.inital)
+		actual := ToEnumerable(test.input).Reduce(test.fun, test.inital)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

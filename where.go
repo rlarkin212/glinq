@@ -1,14 +1,14 @@
 package glinq
 
-// Where return slice of items where item in slice satisfies func
-func Where[T comparable](s []T, f func(T) bool) []T {
-	var ret []T
+// Where returns a new collection containing items that satisfy f.
+func (e *Enumberable[T]) Where(f func(T) bool) *Enumberable[T] {
+	var result = &Enumberable[T]{}
 
-	for _, x := range s {
-		if f(x) {
-			ret = append(ret, x)
+	for i := 0; i < len(e.items); i++ {
+		if f(e.items[i]) {
+			result.items = append(result.items, e.items[i])
 		}
 	}
 
-	return ret
+	return result
 }
