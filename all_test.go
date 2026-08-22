@@ -63,7 +63,7 @@ var allTestDataString = []allTest[string]{
 
 func TestAll(t *testing.T) {
 	for _, test := range allTestDataInt {
-		actual := All(test.input, test.fun)
+		actual := ToEnumerable(test.input).All(test.fun)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -72,7 +72,7 @@ func TestAll(t *testing.T) {
 	}
 
 	for _, test := range allTestDataString {
-		actual := All(test.input, test.fun)
+		actual := ToEnumerable(test.input).All(test.fun)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

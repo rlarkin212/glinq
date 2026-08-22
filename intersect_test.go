@@ -32,7 +32,7 @@ var intersectTestDataInt = []IntersectTest[int]{
 
 func TestIntersect(t *testing.T) {
 	for _, test := range intersectTestDataInt {
-		actual := Intersct(test.input[0], test.input[1])
+		actual := ToEnumerable(test.input[0]).Intersect(test.input[1]).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

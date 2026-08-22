@@ -1,27 +1,28 @@
 package glinq
 
-// Join merges the provided slices into one
-func Join[T any](s ...[]T) []T {
-	var res []T
+// Join concatenates the provided slices into a new collection.
+func (e *Enumberable[T]) Join(s ...[]T) *Enumberable[T] {
+	var result = &Enumberable[T]{}
 
-	for _, x := range s {
-		res = append(res, x...)
+	for i := 0; i < len(s); i++ {
+		result.items = append(result.items, s[i]...)
 	}
 
-	return res
+	return result
 }
 
-// JoinWhere merges items in provided slices where item satisfies func
-func JoinWhere[T any](f func(x T) bool, s ...[]T) []T {
-	var res []T
+// JoinWhere concatenates provided slices and keeps items that satisfy f.
+func (e *Enumberable[T]) JoinWhere(f func(x T) bool, s ...[]T) *Enumberable[T] {
+	var result = &Enumberable[T]{}
 
-	for _, x := range s {
-		for _, item := range x {
+	for i := 0; i < len(s); i++ {
+		for j := 0; j < len(s[i]); j++ {
+			item := s[i][j]
 			if f(item) {
-				res = append(res, item)
+				result.items = append(result.items, item)
 			}
 		}
 	}
 
-	return res
+	return result
 }

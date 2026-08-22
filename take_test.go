@@ -123,7 +123,7 @@ var takeTestDataUser = []takeTest[te.User]{
 
 func TestTake(t *testing.T) {
 	for _, test := range takeTestDataInt {
-		actual, err := Take(test.input, test.n)
+		actual, err := ToEnumerable(test.input).Take(test.n)
 
 		if test.expectErr {
 			if err == nil {
@@ -131,7 +131,7 @@ func TestTake(t *testing.T) {
 				t.Fail()
 			}
 		} else {
-			if ok := internal.SliceCompare(test.expected, actual); !ok {
+			if ok := internal.SliceCompare(test.expected, actual.ToSlice()); !ok {
 				t.Errorf("expected %v; actual %v", test.expected, actual)
 				t.Fail()
 			}
@@ -140,7 +140,7 @@ func TestTake(t *testing.T) {
 	}
 
 	for _, test := range takeTestDataUser {
-		actual, err := Take(test.input, test.n)
+		actual, err := ToEnumerable(test.input).Take(test.n)
 
 		if test.expectErr {
 			if err == nil {
@@ -148,7 +148,7 @@ func TestTake(t *testing.T) {
 				t.Fail()
 			}
 		} else {
-			if ok := internal.SliceCompare(test.expected, actual); !ok {
+			if ok := internal.SliceCompare(test.expected, actual.ToSlice()); !ok {
 				t.Errorf("expected %v; actual %v", test.expected, actual)
 				t.Fail()
 			}

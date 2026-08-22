@@ -36,7 +36,7 @@ var rangeTestDataInt = []rangeTest[int]{
 
 func TestRange(t *testing.T) {
 	for _, test := range rangeTestDataInt {
-		actual := Range(test.input, test.start, test.end)
+		actual := ToEnumerable(test.input).Range(test.start, test.end).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

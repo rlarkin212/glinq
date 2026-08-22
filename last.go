@@ -2,33 +2,34 @@ package glinq
 
 import "errors"
 
-// Last returns last item in slice or error if slice contains no items
-func Last[T any](s []T) (T, error) {
-	var res T
+// Last returns the last item in the collection.
+// It returns an error when the collection is empty.
+func (e *Enumberable[T]) Last() (T, error) {
+	var result T
 
-	if len(s) == 0 {
-		return res, errors.New("slice has 0 items")
+	if len(e.items) == 0 {
+		return result, errors.New("collection has 0 items")
 	}
 
-	res = s[len(s)-1]
-
-	return res, nil
+	result = e.items[len(e.items)-1]
+	return result, nil
 }
 
-// LastWhere returns last item in slice in slice that satisfies func or error if slice contains no items
-func LastWhere[T any](s []T, f func(x T) bool) (T, error) {
-	var res T
+// LastWhere returns the last item that satisfies f.
+// It returns an error when the collection is empty.
+func (e *Enumberable[T]) LastWhere(f func(x T) bool) (T, error) {
+	var result T
 
-	if len(s) == 0 {
-		return res, errors.New("slice has 0 items")
+	if len(e.items) == 0 {
+		return result, errors.New("collection has 0 items")
 	}
 
-	for i := len(s) - 1; i >= 0; i-- {
-		if f(s[i]) {
-			res = s[i]
+	for i := len(e.items) - 1; i >= 0; i-- {
+		if f(e.items[i]) {
+			result = e.items[i]
 			break
 		}
 	}
 
-	return res, nil
+	return result, nil
 }

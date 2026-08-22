@@ -1,13 +1,13 @@
 package glinq
 
-// Select return slice of T based on supplied func
-func Select[T any, T2 any](s []T, f func(T) T2) []T2 {
-	var ret []T2
+// Select projects each item in the collection using f.
+func (e *Enumberable[T]) Select[T2 comparable](f func(T) T2) *Enumberable[T2] {
+	var result = &Enumberable[T2]{}
 
-	for _, x := range s {
-		val := f(x)
-		ret = append(ret, val)
+	for i := 0; i < len(e.items); i++ {
+		val := f(e.items[i])
+		result.items = append(result.items, val)
 	}
 
-	return ret
+	return result
 }

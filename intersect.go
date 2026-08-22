@@ -1,14 +1,16 @@
 package glinq
 
-// Intersect returns slice of items that are in both slices
-func Intersct[T comparable](s []T, s1 []T) []T {
-	var res []T
+// Intersect returns items from the receiver that are also present in s.
+func (e *Enumberable[T]) Intersect(s []T) *Enumberable[T] {
+	var result = &Enumberable[T]{}
 
-	for _, x := range s {
-		if Contains(x, s1) {
-			res = append(res, x)
+	for i := 0; i < len(e.items); i++ {
+		for j := 0; j < len(s); j++ {
+			if e.items[i] == s[j] {
+				result.items = append(result.items, s[j])
+			}
 		}
 	}
 
-	return res
+	return result
 }

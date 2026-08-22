@@ -103,7 +103,7 @@ var existsTestDataUser = []existsTest[te.User]{
 
 func TestExists(t *testing.T) {
 	for _, test := range existsTestDataString {
-		actual := Exists(test.input, test.item)
+		actual := ToEnumerable(test.input).Exists(test.item)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -112,7 +112,7 @@ func TestExists(t *testing.T) {
 	}
 
 	for _, test := range existsTestDataInt {
-		actual := Exists(test.input, test.item)
+		actual := ToEnumerable(test.input).Exists(test.item)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -121,7 +121,7 @@ func TestExists(t *testing.T) {
 	}
 
 	for _, test := range existsTestDataUser {
-		actual := Exists(test.input, test.item)
+		actual := ToEnumerable(test.input).Exists(test.item)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

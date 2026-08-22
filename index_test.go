@@ -46,7 +46,7 @@ var indexTestDataString = []indexTest[string]{
 
 func TestIndexInt(t *testing.T) {
 	for _, test := range indexTestDataInt {
-		actual := Index(test.term, test.input)
+		actual := ToEnumerable(test.input).Index(test.term)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -55,7 +55,7 @@ func TestIndexInt(t *testing.T) {
 	}
 
 	for _, test := range indexTestDataString {
-		actual := Index(test.term, test.input)
+		actual := ToEnumerable(test.input).Index(test.term)
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

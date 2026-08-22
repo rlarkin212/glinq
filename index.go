@@ -1,9 +1,9 @@
 package glinq
 
-// Index returns index of item if found in slice else returns -1
-func Index[T comparable](term T, s []T) int {
-	for i, x := range s {
-		if x == term {
+// Index returns the index of item, or -1 when item is not found.
+func (e *Enumberable[T]) Index(item T) int {
+	for i := 0; i < len(e.items); i++ {
+		if e.items[i] == item {
 			return i
 		}
 	}

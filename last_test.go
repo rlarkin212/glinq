@@ -91,7 +91,7 @@ var lastWhereTestDataInt = []lastWhereTest[int]{
 		fun: func(x int) bool {
 			return x/2 == 2
 		},
-		expected:  4,
+		expected:  5,
 		expectErr: false,
 	},
 	{
@@ -194,7 +194,7 @@ var lastWhereTestDataUser = []lastWhereTest[te.User]{
 
 func TestLast(t *testing.T) {
 	for _, test := range lastTestDataInt {
-		actual, err := Last(test.input)
+		actual, err := ToEnumerable(test.input).Last()
 
 		if test.expectErr {
 			if err == nil {
@@ -210,7 +210,7 @@ func TestLast(t *testing.T) {
 	}
 
 	for _, test := range lastTestDataUser {
-		actual, err := Last(test.input)
+		actual, err := ToEnumerable(test.input).Last()
 
 		if test.expectErr {
 			if err == nil {
@@ -228,7 +228,7 @@ func TestLast(t *testing.T) {
 
 func TestLastWhere(t *testing.T) {
 	for _, test := range lastWhereTestDataInt {
-		actual, err := FirstWhere(test.input, test.fun)
+		actual, err := ToEnumerable(test.input).LastWhere(test.fun)
 
 		if test.expectErr {
 			if err == nil {
@@ -244,7 +244,7 @@ func TestLastWhere(t *testing.T) {
 	}
 
 	for _, test := range lastWhereTestDataUser {
-		actual, err := FirstWhere(test.input, test.fun)
+		actual, err := ToEnumerable(test.input).LastWhere(test.fun)
 
 		if test.expectErr {
 			if err == nil {

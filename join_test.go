@@ -67,7 +67,7 @@ var joinWhereTestDataInt = []joinWhereTest[int]{
 
 func TestJoin(t *testing.T) {
 	for _, test := range joinTestDataInt {
-		actual := Join(test.input...)
+		actual := ToEnumerable(test.input[0]).Join(test.input...).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -78,7 +78,7 @@ func TestJoin(t *testing.T) {
 
 func TestJoinWhere(t *testing.T) {
 	for _, test := range joinWhereTestDataInt {
-		actual := JoinWhere(test.fun, test.input...)
+		actual := ToEnumerable(test.input[0]).JoinWhere(test.fun, test.input...).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

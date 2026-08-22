@@ -54,7 +54,7 @@ var maxTestDataFloat32 = []maxTest[float32]{
 
 func TestMax(t *testing.T) {
 	for _, test := range maxTestDataInt {
-		actual := Max(test.input)
+		actual := ToEnumerable(test.input).Max()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -63,7 +63,7 @@ func TestMax(t *testing.T) {
 	}
 
 	for _, test := range maxTestDataUnit {
-		actual := Max(test.input)
+		actual := ToEnumerable(test.input).Max()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -72,7 +72,7 @@ func TestMax(t *testing.T) {
 	}
 
 	for _, test := range maxTestDataFloat32 {
-		actual := Max(test.input)
+		actual := ToEnumerable(test.input).Max()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

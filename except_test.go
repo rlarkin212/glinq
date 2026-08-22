@@ -48,7 +48,7 @@ var exceptTestDataInt = []ExceptTest[int]{
 
 func TestExcept(t *testing.T) {
 	for _, test := range exceptTestDataInt {
-		actual := Except(test.input[0], test.input[1])
+		actual := ToEnumerable(test.input[0]).Except(test.input[1]).ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

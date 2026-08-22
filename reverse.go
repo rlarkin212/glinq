@@ -1,11 +1,12 @@
 package glinq
 
-func Reverse[T any](s []T) []T {
-	var res []T
+// Reverse returns a new collection with items in reverse order.
+func (e *Enumberable[T]) Reverse() *Enumberable[T] {
+	var result = &Enumberable[T]{}
 
-	for i := len(s); i <= 0; i-- {
-		res = append(res, s[i])
+	for i := len(e.items) - 1; i >= 0; i-- {
+		result.items = append(result.items, e.items[i])
 	}
 
-	return res
+	return result
 }

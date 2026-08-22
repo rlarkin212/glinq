@@ -107,7 +107,7 @@ var distinctTestDataUser = []distinctTest[te.User]{
 
 func TestDistinct(t *testing.T) {
 	for _, test := range distinctTestDataInt {
-		actual := Distinct(test.input)
+		actual := ToEnumerable(test.input).Dis().ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -116,7 +116,7 @@ func TestDistinct(t *testing.T) {
 	}
 
 	for _, test := range distinctTestDataString {
-		actual := Distinct(test.input)
+		actual := ToEnumerable(test.input).Dis().ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -125,7 +125,7 @@ func TestDistinct(t *testing.T) {
 	}
 
 	for _, test := range distinctTestDataUser {
-		actual := Distinct(test.input)
+		actual := ToEnumerable(test.input).Dis().ToSlice()
 
 		if ok := internal.SliceCompare(test.expected, actual); !ok {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

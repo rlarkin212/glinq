@@ -1,9 +1,9 @@
 package glinq
 
-// Any return true if item in slice satisfies func
-func Any[T comparable](s []T, f func(T) bool) bool {
-	for _, x := range s {
-		if f(x) {
+// Any reports whether at least one item in the collection satisfies f.
+func (e *Enumberable[T]) Any(f func(T) bool) bool {
+	for i := 0; i < len(e.items); i++ {
+		if f(e.items[i]) {
 			return true
 		}
 	}

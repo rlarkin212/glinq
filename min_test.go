@@ -54,7 +54,7 @@ var minTestDataFloat32 = []minTest[float32]{
 
 func TestMin(t *testing.T) {
 	for _, test := range minTestDataInt {
-		actual := Min(test.input)
+		actual := ToEnumerable(test.input).Min()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -63,7 +63,7 @@ func TestMin(t *testing.T) {
 	}
 
 	for _, test := range minTestUnit {
-		actual := Min(test.input)
+		actual := ToEnumerable(test.input).Min()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)
@@ -72,7 +72,7 @@ func TestMin(t *testing.T) {
 	}
 
 	for _, test := range minTestDataFloat32 {
-		actual := Min(test.input)
+		actual := ToEnumerable(test.input).Min()
 
 		if actual != test.expected {
 			t.Errorf("expected %v; actual %v", test.expected, actual)

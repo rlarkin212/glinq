@@ -2,15 +2,18 @@ package glinq
 
 import "errors"
 
-// Skip skips over supplied number iof items and returns rest of slice
-func Skip[T any](s []T, n int) ([]T, error) {
-	if len(s) == 0 {
-		return []T{}, errors.New("slice has 0 items")
+// Skip returns a new collection without the first n items.
+// It returns an error when the collection is empty or n is out of bounds.
+func (e *Enumberable[T]) Skip(n int) (*Enumberable[T], error) {
+	if len(e.items) == 0 {
+		return &Enumberable[T]{}, errors.New("slice has 0 items")
 	}
 
-	if n > len(s) {
-		return []T{}, errors.New("slice range out of bounds")
+	if n > len(e.items) {
+		return &Enumberable[T]{}, errors.New("slice range out of bounds")
 	}
 
-	return s[n:], nil
+	return &Enumberable[T]{
+		items: append([]T(nil), e.items[n:]...),
+	}, nil
 }

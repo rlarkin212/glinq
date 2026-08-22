@@ -1,10 +1,10 @@
 package glinq
 
-// Reduce executes a user-supplied "reducer" function on each element of the slice
-func Reduce[T any](s []T, f func(x T, y T) T, initial T) T {
+// Reduce aggregates items into a single value using f, starting with initial.
+func (e *Enumberable[T]) Reduce(f func(x T, y T) T, initial T) T {
 	result := initial
-	for _, x := range s {
-		result = f(result, x)
+	for i := 0; i < len(e.items); i++ {
+		result = f(result, e.items[i])
 	}
 
 	return result
